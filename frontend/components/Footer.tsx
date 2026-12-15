@@ -32,6 +32,9 @@ export const Footer: React.FC<FooterProps> = ({ theme }) => {
           <Link href="/how-it-works" className="hover:text-emerald-400 transition-colors">
             How It Works &amp; FAQ
           </Link>
+          <Link href="/discover" className="hover:text-emerald-400 transition-colors">
+            Discover Repositories
+          </Link>
           <Link href="/compare" className="hover:text-emerald-400 transition-colors">
             Compare Profiles
           </Link>
