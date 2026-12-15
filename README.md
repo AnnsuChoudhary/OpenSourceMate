@@ -95,6 +95,7 @@ OpenSourceMate analyzes the user's public GitHub repositories to identify techni
 - Number of repositories analyzed
 
 
+
 ### 👥 Contributors Wall
 
 OpenSourceMate celebrates its open-source community with a live Contributors Wall on the homepage. It fetches contributor data from the public GitHub Contributors API and:
@@ -103,6 +104,7 @@ OpenSourceMate celebrates its open-source community with a live Contributors Wal
 - Filters bot accounts, anonymous entries, and duplicates.
 - Provides loading and empty states, plus a retry option for API errors and rate limits.
 - Uses a responsive layout for mobile and desktop screens.
+
 
 ### 🎯 Contribution Discovery — Coming Next
 
@@ -121,6 +123,7 @@ Planned capabilities include:
 
 ---
 
+
 ## 🖼️ Screenshots
 
 ### Dashboard
@@ -136,6 +139,7 @@ Planned capabilities include:
 <img width="1213" height="727" alt="Analyze Profile" src="https://github.com/user-attachments/assets/a115a54f-6359-4db9-83d1-647e28e4167a" />
 
 ---
+
 
 ## 🏗️ Project Structure
 
@@ -163,6 +167,7 @@ OpenSourceMate/
 > 📖 For detailed system design, Mermaid request-flow/scoring diagrams, backend service boundaries, and caching architecture, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (and [ARCHITECTURE.md](ARCHITECTURE.md)).
 
 ---
+
 
 ## 🛠️ Tech Stack
 
