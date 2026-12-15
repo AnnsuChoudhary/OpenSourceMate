@@ -26,6 +26,8 @@ import {
   DEFAULT_REPO_CAP,
   normalizeRepoName,
 } from "../utils/repoDiversity";
+import { useIssueKeyboardNavigation } from "../hooks/useIssueKeyboardNavigation";
+import KeyboardShortcutsDialog from "./KeyboardShortcutsDialog";
 import ExportMenu from "./ExportMenu";
 import PrintReportButton from "./PrintReportButton";
 import {
@@ -129,7 +131,7 @@ export default function RecommendedIssuesList({
     setInternalProgram(prog);
     onProgramChange?.(prog);
   };
-  const { hiddenIds, isHidden, hideIssue, restoreIssue } = useHiddenIssues();
+  const { hiddenIds, isHidden, hideIssue, restoreIssue, clearAll } = useHiddenIssues();
   const hiddenCount = issues.filter((issue) => hiddenIds.includes(hiddenIssueId(issue))).length;
 
   // Extract available languages dynamically
@@ -205,6 +207,12 @@ export default function RecommendedIssuesList({
     searchQuery,
     sortBy,
   ]);
+
+  // Keyboard navigation for results list (j/k to move, o/Enter to open, ? for help) (Issue #449)
+  const { focusedIndex, isHelpOpen, setIsHelpOpen } = useIssueKeyboardNavigation({
+    issues: filteredIssues,
+    enabled: filteredIssues.length > 0,
+  });
 
   const filterFacets = useMemo(
     () =>
@@ -384,13 +392,33 @@ export default function RecommendedIssuesList({
       </div>
 
       {hiddenCount > 0 && (
-        <button
-          type="button"
-          onClick={() => setShowHidden((value) => !value)}
-          className="mt-4 rounded text-xs font-medium text-purple-400 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+        <div
+          data-testid="hidden-issues-control-bar"
+          className={`mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-3.5 text-xs transition-colors ${
+            isDark
+              ? "border-purple-500/20 bg-purple-500/5 text-purple-200"
+              : "border-purple-200 bg-purple-50/70 text-purple-900"
+          }`}
         >
-          {showHidden ? "Hide hidden" : `Show hidden (${hiddenCount})`}
-        </button>
+          <button
+            type="button"
+            onClick={() => setShowHidden((value) => !value)}
+            aria-expanded={showHidden}
+            className="inline-flex items-center gap-1.5 font-semibold text-purple-400 hover:text-purple-300 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+          >
+            {showHidden ? "Hide hidden" : `Hidden (${hiddenCount})`}
+          </button>
+
+          <button
+            type="button"
+            onClick={clearAll}
+            className={`font-semibold transition-colors hover:text-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 ${
+              isDark ? "text-gray-400" : "text-gray-600"
+            }`}
+          >
+            Clear all
+          </button>
+        </div>
       )}
 
       {/* Subtle Demo data indicator banner */}
@@ -893,6 +921,8 @@ export default function RecommendedIssuesList({
                   isHidden={isHidden(issue)}
                   onHide={() => hideIssue(issue)}
                   onRestore={() => restoreIssue(issue)}
+                  isFocused={focusedIndex === index}
+                  issueIndex={index}
                   onSelect={(selected) => setSelectedIssue(selected)}
                   onOpenRepoDetails={(repo, trigger) => {
                     setDrawerTrigger(trigger);
@@ -929,6 +959,21 @@ export default function RecommendedIssuesList({
           })}
         </div>
       )}
+
+      {/* Screen reader live announcement for keyboard navigation */}
+      {focusedIndex >= 0 && focusedIndex < filteredIssues.length && (
+        <div className="sr-only" aria-live="polite" aria-atomic="true">
+          Selected issue {focusedIndex + 1} of {filteredIssues.length}:{" "}
+          {filteredIssues[focusedIndex].title} in {filteredIssues[focusedIndex].repository}
+        </div>
+      )}
+
+      {/* Keyboard Shortcuts Help Dialog */}
+      <KeyboardShortcutsDialog
+        isOpen={isHelpOpen}
+        onClose={() => setIsHelpOpen(false)}
+        theme={theme}
+      />
 
       {/* Issue Detail Drawer (Issue #340) */}
       <IssueDetailDrawer
