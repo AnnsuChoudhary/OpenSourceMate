@@ -3,6 +3,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
+import CopyBadgeButton from "../components/CopyBadgeButton";
 import ExportMenu from "../components/ExportMenu";
 import DownloadShareCardButton from "../components/DownloadShareCardButton";
 import PrintReportButton from "../components/PrintReportButton";
@@ -1542,6 +1543,7 @@ export default function Home() {
                       >
                         Export as CSV
                       </button>
+                      <CopyBadgeButton username={profile.username} />
                       <ExportMenu onExport={handleExport} />
                       <PrintReportButton
                         theme={theme}
